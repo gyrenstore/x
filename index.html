@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYRENSTORE | Premium Vape Garskin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --bg-color: #0d0d0d;
+            --surface-color: #1a1a1a;
+            --accent-color: #ff0055; /* Neon Pink/Red Skena Vibes */
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: rgba(13, 13, 13, 0.95);
+            border-bottom: 2px solid var(--surface-color);
+            padding: 20px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: var(--text-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 5% 40px 5%;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(255,0,85,0.05) 0%, rgba(13,13,13,1) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0auto 30px auto;
+        }
+
+        /* Search & Filter Section */
+        .filter-container {
+            padding: 0 5% 40px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            background-color: var(--surface-color);
+            border: 2px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-wrapper input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* Catalog / Grid Section */
+        .catalog-container {
+            padding: 0 5% 80px 5%;
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            justify-items: stretch;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-color: #444;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 320px;
+            background-color: #252525;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Mockup Teks atau Grafis Sementara di dalam Card */
+        .image-placeholder .design-badge {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #2a2a2a;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .btn-order {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-order:hover {
+            background-color: #cc0044;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--surface-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">FYREN<span>STORE</span></div>
+        <div class="contact-info">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Premium Garskin Vendor</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Catalog & Supported Devices</h1>
+        <p>Cetak skin dengan resolusi HD, presisi tinggi, dan material premium untuk berbagai device vape andalanmu.</p>
+    </section>
+
+    <div class="filter-container">
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Cari tipe device (contoh: Ursa, Oxva)...">
+        </div>
+    </div>
+
+    <section class="catalog-container">
+        <div class="grid" id="catalogGrid">
+            </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FYRENSTORE. All Rights Reserved.</p>
+        <p style="font-size: 0.75rem; margin-top: 5px; color: #555;">High Resolution • Perfect Corner Cutting • Premium Vinyl</p>
+    </footer>
+
+    <script>
+        // No WA tujuan order otomatis
+        const WHATSAPP_NUMBER = "62881027702971";
+
+        // Daftar device yang didukung sesuai template gambar Anda
+        const devices = [
+            { name: "OXVA PRO 2", style: "Maternal Dark / Anime Style" },
+            { name: "FOOM X", style: "Streetwear Cyber / Skena Layout" },
+            { name: "SQ PRO", style: "Dark Art / Venom Theme" },
+            { name: "SLIM SE 2", style: "Exclusive Sticker Hype" },
+            { name: "SLIM GO", style: "Premium Vector Vector Art" },
+            { name: "URSA NANO", style: "Chicano / Metal Font Aesthetic" },
+            { name: "URSA NANO PRO", style: "Anime / Dark Aesthetic" },
+            { name: "MANTO V2", style: "Skena Culture Illustration" },
+            { name: "URSA BABY PRO", style: "Streetwear Graphics Art" },
+            { name: "OXVA PRO", style: "Cyberpunk / Liquid Neon Smoke" }
+        ];
+
+        const catalogGrid = document.getElementById('catalogGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        // Fungsi menampilkan item katalog
+        function displayCatalog(items) {
+            catalogGrid.innerHTML = "";
+            
+            if(items.length === 0) {
+                catalogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Device tidak ditemukan. Silakan hubungi kami via WhatsApp untuk custom.</p>`;
+                return;
+            }
+
+            items.forEach(item => {
+                // Generate template text wa otomatis saat klik order
+                const message = encodeURIComponent(`Halo FYRENSTORE, saya mau order Garskin custom untuk device *${item.name}*. Apakah slot cetak masih tersedia?`);
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+                const cardHtml = `
+                    <div class="card">
+                        <div class="image-placeholder">
+                            <div class="design-badge">${item.name}</div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-title">${item.name}</div>
+                            <div class="card-tags">
+                                <span class="tag">HD Resolution</span>
+                                <span class="tag">Presisi 100%</span>
+                            </div>
+                            <a href="${waLink}" target="_blank" class="btn-order">
+                                <i class="fa-brands fa-whatsapp"></i> Order Via WA
+                            </a>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.innerHTML += cardHtml;
+            });
+        }
+
+        // Fitur Real-time Search / Filter
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase();
+            const filteredDevices = devices.filter(item => 
+                item.name.toLowerCase().includes(keyword)
+            );
+            displayCatalog(filteredDevices);
+        });
+
+        // Tampilkan semua data saat pertama kali load
+        displayCatalog(devices);
+    </script>
+</body>
+</html>
